@@ -1,0 +1,44 @@
+[project]
+name = "monte-carlo-stock-predictor"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "arch>=8.0.0",
+    "black>=26.3.1",
+    "dotenv>=0.9.9",
+    "flake8>=7.3.0",
+    "ipykernel>=7.2.0",
+    "ipywidgets>=8.1.8",
+    "isort>=8.0.1",
+    "joblib>=1.5.3",
+    "jupyter>=1.1.1",
+    "keras>=3.13.2",
+    "loguru>=0.7.3",
+    "matplotlib>=3.10.8",
+    "mypy>=1.19.1",
+    "notebook>=7.5.5",
+    "numba>=0.61.2",
+    "numpy>=2.2.6",
+    "pandas>=2.3.3",
+    "pandas-datareader>=0.10.0",
+    "pandas-ta>=0.4.71b0",
+    "plotly>=6.6.0",
+    "pydantic>=2.12.5",
+    "pytest>=9.0.2",
+    "pytest-cov>=7.0.0",
+    "pytest-mock>=3.15.1",
+    "python-dotenv>=1.2.2",
+    "pyyaml>=6.0.3",
+    "scikit-learn>=1.8.0",
+    "scipy>=1.17.1",
+    "seaborn>=0.13.2",
+    "statsmodels>=0.14.6",
+    "streamlit>=1.55.0",
+    "streamlit-option-menu>=0.4.0",
+    "tensorflow>=2.21.0",
+    "tqdm>=4.67.3",
+    "xgboost>=3.2.0",
+    "yfinance>=1.2.0",
+]

@@ -1,0 +1,126 @@
+# ========================================
+# Monte Carlo Stock Predictor - Requirements
+# ========================================
+# Python 3.10+
+# Last updated: 2024
+
+# ========================================
+# CORE DATA SCIENCE & NUMERICAL COMPUTING
+# ========================================
+numpy
+pandas
+scipy
+
+# ========================================
+# MACHINE LEARNING FRAMEWORKS
+# ========================================
+# Deep Learning
+tensorflow
+keras
+
+# Traditional ML
+scikit-learn
+xgboost
+
+# ========================================
+# FINANCIAL DATA & TIME SERIES
+# ========================================
+yfinance
+pandas-datareader
+
+# Statistical Time Series Models
+statsmodels
+arch
+
+# ========================================
+# VISUALIZATION
+# ========================================
+matplotlib
+seaborn
+plotly
+
+# ========================================
+# WEB APPLICATION & DASHBOARD
+# ========================================
+streamlit
+streamlit-option-menu
+
+# ========================================
+# TECHNICAL ANALYSIS
+# ========================================
+# Note: ta-lib requires system dependencies
+# See: https://github.com/mrjbq7/ta-lib#installation
+# If ta-lib installation fails, pandas-ta is the fallback
+pandas-ta
+
+# ========================================
+# CONFIGURATION & UTILITIES
+# ========================================
+pyyaml
+python-dotenv
+joblib
+tqdm
+
+# ========================================
+# LOGGING & MONITORING
+# ========================================
+loguru
+
+# ========================================
+# TESTING & QUALITY ASSURANCE
+# ========================================
+pytest
+pytest-cov
+pytest-mock
+
+# ========================================
+# CODE QUALITY (Development)
+# ========================================
+black
+flake8
+mypy
+isort
+
+# ========================================
+# DATA VALIDATION
+# ========================================
+pydantic
+
+# ========================================
+# PERFORMANCE & OPTIMIZATION
+# ========================================
+numba
+
+# ========================================
+# DATABASE (Optional - for data caching)
+# ========================================
+# sqlalchemy>=2.0.0,<3.0.0
+
+# ========================================
+# JUPYTER NOTEBOOK SUPPORT
+# ========================================
+jupyter
+notebook
+ipykernel
+ipywidgets
+
+# ========================================
+# EXTRA TOOLS (Optional)
+# ========================================
+yaml
+dotenv
+
+# ========================================
+# OPTIONAL: ADVANCED FEATURES
+# ========================================
+# Sentiment Analysis (uncomment if needed)
+# textblob>=0.17.1
+# vaderSentiment>=3.3.2
+# transformers>=4.30.0
+# torch>=2.0.0
+
+# News API (uncomment if needed)
+# newsapi-python>=0.2.7
+
+# Twitter API (uncomment if needed)
+# tweepy>=4.14.0
