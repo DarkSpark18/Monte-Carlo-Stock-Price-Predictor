@@ -1,0 +1,31 @@
+# =============================================================================
+# App Configuration
+# Streamlit application display and behaviour settings
+#
+# Loaded by: src/utils/config_loader.py → AppConfig
+# Consumed by: app.py (st.set_page_config and UI defaults)
+# =============================================================================
+
+
+# -----------------------------------------------------------------------------
+# Page Settings
+# Passed directly to st.set_page_config()
+# -----------------------------------------------------------------------------
+
+# Browser tab title
+title: "Monte Carlo Stock Predictor"
+
+# Emoji or URL shown in browser tab
+page_icon: "📈"
+
+# Page layout: "wide" uses full browser width, "centered" is narrower
+layout: "wide"
+
+
+# -----------------------------------------------------------------------------
+# Dashboard Defaults
+# Pre-filled values shown when the app first loads
+# -----------------------------------------------------------------------------
+
+# Default stock ticker shown in the sidebar input
+default_ticker: "AAPL"

@@ -1,0 +1,148 @@
+# =============================================================================
+# Simulation Configuration
+# Parameters for all Monte Carlo simulation engines and risk metrics
+#
+# Loaded by: src/utils/config_loader.py → SimulationConfig
+# Consumed by:
+#   src/simulation/monte_carlo_engine.py → MonteCarloConfig
+#   src/simulation/gbm_engine.py         → GBMConfig
+#   src/simulation/jump_diffusion.py     → JumpDiffusionConfig
+#   src/simulation/stochastic_vol.py     → GBMConfig (dt / trading_days)
+#   src/analysis/risk_metrics.py         → RiskMetricsConfig
+#   src/visualization/chart_builder.py   → VisualizationConfig
+# =============================================================================
+
+
+# -----------------------------------------------------------------------------
+# Monte Carlo Orchestrator
+# Controls path counts, horizon limits, and parallelism
+# -----------------------------------------------------------------------------
+monte_carlo:
+  # Default number of simulation paths (used when caller doesn't override)
+  default_simulations: 10000
+
+  # Hard upper limit — prevents memory exhaustion
+  max_simulations: 50000
+
+  # Hard lower limit — ensures statistically meaningful results
+  min_simulations: 100
+
+  # Default forecast horizon in trading days
+  default_days: 90
+
+  # Maximum allowed forecast horizon
+  max_days: 365
+
+  # Use multiprocessing for large simulation batches
+  parallel_processing: true
+
+  # CPU cores to use (-1 = all available cores)
+  n_jobs: -1
+
+
+# -----------------------------------------------------------------------------
+# Geometric Brownian Motion
+# Parameters for the exact log-normal discretisation
+# dt = 1 / trading_days_per_year  (one trading day step)
+# -----------------------------------------------------------------------------
+gbm:
+  # Time step: 1/252 ≈ 0.003968  (one trading day as fraction of a year)
+  # Used by GBM, Jump Diffusion, and Heston engines
+  dt: 0.003968254
+
+  # Trading days per calendar year (US equity market standard)
+  trading_days_per_year: 252
+
+
+# -----------------------------------------------------------------------------
+# Jump Diffusion (Merton 1976)
+# Compound Poisson jump process added on top of GBM
+# These are the default values — can be overridden per simulation run
+# -----------------------------------------------------------------------------
+jump_diffusion:
+  # Enable jump component globally (false = fall back to pure GBM)
+  enabled: true
+
+  # Expected number of jumps per year (λ)
+  # 0.02 = roughly one jump every 50 years on average
+  # Increase to 0.05-0.10 for more crash-prone assets
+  jump_probability: 0.02
+
+  # Mean log-jump magnitude (μⱼ)
+  # Negative = downward bias (earnings disappointments, macro shocks)
+  jump_mean: -0.05
+
+  # Standard deviation of log-jump size (σⱼ)
+  # Controls dispersion of jump magnitude
+  jump_std: 0.08
+
+
+# -----------------------------------------------------------------------------
+# Regime Switching
+# Drift and volatility multipliers applied per detected market regime
+# Regimes are detected by RegimeDetector (XGBoost classifier)
+# -----------------------------------------------------------------------------
+regime_switching:
+  # Enable regime-adjusted parameters in ensemble mode
+  enabled: true
+
+  # Bull market: stronger drift, lower volatility (trending up quietly)
+  bull_regime:
+    drift_multiplier: 1.2
+    volatility_multiplier: 0.8
+
+  # Bear market: negative drift, elevated volatility (falling with fear)
+  bear_regime:
+    drift_multiplier: -0.5
+    volatility_multiplier: 1.5
+
+  # Sideways: mild drift, neutral volatility (range-bound)
+  sideways_regime:
+    drift_multiplier: 0.2
+    volatility_multiplier: 1.0
+
+
+# -----------------------------------------------------------------------------
+# Risk Metrics
+# Confidence levels and rate assumptions for VaR/CVaR/Sharpe calculations
+# -----------------------------------------------------------------------------
+risk_metrics:
+  # Confidence levels computed for VaR and CVaR
+  # These generate keys like var_0.95, cvar_0.99 in the metrics dict
+  confidence_levels:
+    - 0.50
+    - 0.75
+    - 0.95
+    - 0.99
+
+  # Primary VaR confidence level for dashboard display
+  var_confidence: 0.95
+
+  # Annualised risk-free rate used in Sharpe/Sortino/Alpha calculations
+  # Approximate US 3-month T-bill rate as of 2024
+  risk_free_rate: 0.045
+
+
+# -----------------------------------------------------------------------------
+# Visualization
+# Chart rendering parameters — consumed by ChartBuilder
+# -----------------------------------------------------------------------------
+visualization:
+  # Maximum sample paths drawn on the fan chart
+  # Higher values look better but slow down rendering
+  max_paths_to_plot: 100
+
+  # Primary colour scheme for charts
+  color_scheme: "blue"
+
+  # Show shaded confidence bands on simulation fan chart
+  show_confidence_bands: true
+
+  # Percentile bands to pre-compute and store in SimulationResult
+  # These become the fan-chart shading layers
+  percentiles:
+    - 5
+    - 25
+    - 50
+    - 75
+    - 95

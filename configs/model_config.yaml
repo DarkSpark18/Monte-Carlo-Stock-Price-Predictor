@@ -1,0 +1,139 @@
+# =============================================================================
+# Model Configuration
+# Hyperparameters for all ML models: LSTM, GARCH, XGBoost, Ensemble
+#
+# Loaded by: src/utils/config_loader.py → ModelConfig
+# Consumed by:
+#   src/models/lstm_volatility.py   → LSTMConfig
+#   src/models/garch_model.py       → GARCHConfig
+#   src/models/regime_detector.py   → XGBoostConfig
+#   src/models/model_ensemble.py    → EnsembleConfig
+# =============================================================================
+
+
+# -----------------------------------------------------------------------------
+# LSTM Volatility Model
+# Stacked LSTM for rolling realised volatility forecasting
+# -----------------------------------------------------------------------------
+lstm:
+  # Number of historical trading days fed into each LSTM sequence
+  lookback_period: 60
+
+  # Hidden units per LSTM layer — add more entries for deeper stacks
+  # e.g. [128, 64, 32] = 3-layer stack
+  units:
+    - 64
+    - 32
+
+  # Dropout fraction applied after each LSTM layer (regularisation)
+  dropout: 0.2
+
+  # Maximum training epochs (EarlyStopping will usually stop earlier)
+  epochs: 100
+
+  # Mini-batch size for gradient updates
+  batch_size: 32
+
+  # Adam optimiser learning rate
+  learning_rate: 0.001
+
+  # Fraction of training data held out for Keras validation
+  validation_split: 0.2
+
+
+# -----------------------------------------------------------------------------
+# GARCH Volatility Model
+# Conditional volatility estimation via arch library
+# Supported vol_model values: GARCH | EGARCH | GJRGARCH
+# Supported dist values:      normal | t | skewt | ged
+# -----------------------------------------------------------------------------
+garch:
+  # GARCH lag order (p) — number of lagged conditional variance terms
+  p: 1
+
+  # ARCH lag order (q) — number of lagged squared error terms
+  q: 1
+
+  # Mean model for the return equation
+  # Options: Zero | Constant | AR | ARX
+  mean_model: "Zero"
+
+  # Volatility model type
+  # GARCH  — symmetric volatility response
+  # EGARCH — log-variance model, captures leverage effect
+  # GJRGARCH — asymmetric response (good for equities)
+  vol_model: "GARCH"
+
+  # Innovation distribution assumption
+  # normal | t (fat tails) | skewt (skewed fat tails) | ged
+  dist: "normal"
+
+
+# -----------------------------------------------------------------------------
+# XGBoost Regime Detector
+# Multi-class classifier: bull / sideways / bear
+# -----------------------------------------------------------------------------
+xgboost:
+  # Number of boosting rounds (trees)
+  n_estimators: 100
+
+  # Maximum tree depth — controls model complexity
+  max_depth: 5
+
+  # Learning rate (shrinkage) — lower = more conservative
+  learning_rate: 0.1
+
+  # Fraction of training samples used per tree (row subsampling)
+  subsample: 0.8
+
+  # Fraction of features used per tree (column subsampling)
+  colsample_bytree: 0.8
+
+
+# -----------------------------------------------------------------------------
+# Model Ensemble
+# Weighted blend of LSTM + GARCH + historical volatility estimates
+# Weights MUST sum to exactly 1.0 (validated by Pydantic)
+# -----------------------------------------------------------------------------
+ensemble:
+  lstm_weight: 0.5
+  garch_weight: 0.3
+  historical_weight: 0.2
+
+
+# -----------------------------------------------------------------------------
+# Feature Engineering
+# Technical indicators and rolling windows used as LSTM / XGBoost inputs
+# -----------------------------------------------------------------------------
+features:
+  # Technical indicators computed by pandas_ta
+  # Supported: RSI | MACD | BB | SMA_20 | SMA_50 | EMA_12
+  technical_indicators:
+    - RSI
+    - MACD
+    - BB
+    - SMA_20
+    - SMA_50
+    - EMA_12
+
+  # Rolling window sizes (days) for mean and std features
+  rolling_windows:
+    - 5
+    - 10
+    - 20
+    - 60
+
+
+# -----------------------------------------------------------------------------
+# Training Settings
+# Shared across all supervised models
+# -----------------------------------------------------------------------------
+training:
+  # Fraction of data reserved for testing (temporal split, no shuffling)
+  test_size: 0.2
+
+  # Random seed for reproducibility
+  random_state: 42
+
+  # Keras EarlyStopping patience (epochs without val_loss improvement)
+  early_stopping_patience: 10

@@ -1,0 +1,45 @@
+# =============================================================================
+# Data Configuration
+# Settings for fetching, caching, and validating stock market data
+#
+# Loaded by: src/utils/config_loader.py → DataConfig
+# Consumed by:
+#   src/data/data_fetcher.py    → cache settings, validation flag
+#   src/data/data_processor.py  → outlier / missing-value handling
+# =============================================================================
+
+
+# -----------------------------------------------------------------------------
+# Data Source
+# -----------------------------------------------------------------------------
+
+# Default lookback period when no start/end date is specified
+# Supported yfinance periods: 1d 5d 1mo 3mo 6mo 1y 2y 5y 10y ytd max
+default_period: "5y"
+
+# Data provider — currently only yfinance is supported
+# Future: alpha_vantage | polygon | quandl
+data_source: "yfinance"
+
+
+# -----------------------------------------------------------------------------
+# Caching
+# Raw CSV files saved under data/raw/ to avoid re-downloading
+# -----------------------------------------------------------------------------
+
+# Enable local CSV caching of downloaded data
+cache_data: true
+
+# Number of days before a cached file is considered stale and re-downloaded
+# Set to 0 to always re-download (disables expiry)
+cache_expiry_days: 1
+
+
+# -----------------------------------------------------------------------------
+# Data Quality Validation
+# Checks run after every download inside StockDataFetcher._validate_data_quality
+# -----------------------------------------------------------------------------
+
+# Run data quality checks (minimum rows, required columns) after download
+# Disable only for debugging — production should always have this on
+validate_data: true

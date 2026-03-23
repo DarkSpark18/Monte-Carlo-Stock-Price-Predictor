@@ -105,12 +105,6 @@ ipykernel
 ipywidgets
 
 # ========================================
-# EXTRA TOOLS (Optional)
-# ========================================
-yaml
-dotenv
-
-# ========================================
 # OPTIONAL: ADVANCED FEATURES
 # ========================================
 # Sentiment Analysis (uncomment if needed)
